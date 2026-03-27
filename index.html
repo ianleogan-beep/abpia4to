@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIANOPOLIS - El Mundo del Futuro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00f3ff;
+            --secondary: #ff00ff;
+            --dark: #0a0a0f;
+            --light: #e0e0e0;
+            --accent: #7700ff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+            text-shadow: 0 0 10px var(--secondary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #inicio {
+            height: 100vh;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a0b2e 50%, #0a0a0f 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #inicio::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,243,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--primary));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            text-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            letter-spacing: 5px;
+        }
+
+        .welcome-text {
+            font-size: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            background: rgba(0, 243, 255, 0.05);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 100px 5%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            border-left: 5px solid var(--secondary);
+            padding-left: 20px;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .text-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .text-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.3);
+            border: 3px solid var(--primary);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 243, 255, 0.03) 2px,
+                rgba(0, 243, 255, 0.03) 4px
+            );
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem;
+            text-align: center;
+            color: var(--secondary);
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        /* Sección Raza */
+        #raza {
+            background: linear-gradient(180deg, var(--dark) 0%, #1a0b2e 100%);
+        }
+
+        /* Sección Hábitat */
+        #habitat {
+            background: linear-gradient(180deg, #1a0b2e 0%, var(--dark) 100%);
+        }
+
+        /* Sección Flora y Fauna */
+        #flora-fauna {
+            background: linear-gradient(180deg, var(--dark) 0%, #0f1729 100%);
+        }
+
+        /* Sección Religión */
+        #religion {
+            background: linear-gradient(180deg, #0f1729 0%, var(--dark) 100%);
+        }
+
+        /* Cards especiales */
+        .feature-card {
+            background: rgba(0, 243, 255, 0.05);
+            border: 1px solid var(--primary);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.3);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .content-grid { grid-template-columns: 1fr; }
+            nav ul { gap: 1rem; font-size: 0.8rem; }
+            .welcome-text { font-size: 1.2rem; }
+        }
+
+        /* Efecto de partículas */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        /* Botón especial */
+        .btn-explore {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-explore:hover {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: 0 0 30px var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#raza">Raza</a></li>
+            <li><a href="#habitat">Hábitat</a></li>
+            <li><a href="#flora-fauna">Flora y Fauna</a></li>
+            <li><a href="#religion">Religión</a></li>
+        </ul>
+    </nav>
+
+    <!-- Sección Bienvenidos -->
+    <section id="inicio">
+        <div class="hero-content">
+            <h1>MIANOPOLIS</h1>
+            <p class="subtitle">El Mundo del Futuro</p>
+            <div class="welcome-text">
+                <p> Bienvenidos Terrícolas 👽</p>
+                <p style="margin-top: 1rem; font-size: 1.2rem;">
+                    Has llegado al planeta más avanzado de la galaxia Andromeda. 
+                    Prepárate para descubrir una civilización que ha trascendido 
+                    los límites de la tecnología y la conciencia.
+                </p>
+                <a href="#raza" class="btn-explore">Explorar Planeta</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- Sección Raza -->
+    <section id="raza">
+        <div class="section-container">
+            <h2>La Raza Mianopiana</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>
+                        Los <strong>Mianopianos</strong> son seres humanoides de avanzada evolución, 
+                        con una altura promedio de 2.5 metros. Su piel posee tonalidades que varían 
+                        entre el azul eléctrico y el violeta neón, capaces de cambiar de color según 
+                        su estado emocional y energético.
+                    </p>
+                    <p>
+                        Poseen <strong>ojos cristalinos</strong> que les permiten ver más allá del 
+                        espectro visible, detectando campos electromagnéticos y energías cósmicas. 
+                        Su cerebro está conectado directamente a la <strong>Red Cósmica Universal</strong>, 
+                        permitiéndoles acceder a todo el conocimiento del universo en tiempo real.
+                    </p>
+                    <div class="feature-card">
+                        <h3>Características Principales:</h3>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li>✨ Telepatía avanzada</li>
+                            <li>✨ Manipulación de materia a nivel cuántico</li>
+                            <li>✨ Inmortalidad biológica (regeneración celular continua)</li>
+                            <li>✨ Comunicación con inteligencias artificiales orgánicas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-container">
+                    <div class="image-placeholder">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">👁️</div>
+                            <div>SER MIANOPIANO</div>
+                        </div>
+                    </div>
+                    <div class="image-label">CIUDADANO DE MIANOPOLIS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Hábitat -->
+    <section id="habitat">
+        <div class="section-container">
+            <h2>El Hábitat</h2>
+            <div class="content-grid">
+                <div class="image-container">
+                    <div class="image-placeholder">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">🏙️</div>
+                            <div>CIUDADES FLOTANTES</div>
+                        </div>
+                    </div>
+                    <div class="image-label">ARQUITECTURA CUÁNTICA</div>
+                </div>
+                <div class="text-content">
+                    <p>
+                        Mianopolis es un planeta de <strong>gravedad controlada</strong> donde las 
+                        ciudades flotan sobre nubes de plasma energético. El planeta orbita tres soles 
+                        artificiales que proporcionan luz y energía ilimitada las 24 horas.
+                    </p>
+                    <p>
+                        Las estructuras están construidas con <strong>cristal líquido programable</strong> 
+                        que cambia de forma según las necesidades de sus habitantes. No existen calles 
+                        tradicionales; el transporte se realiza mediante <strong>túneles de teletransportación</strong> 
+                        y plataformas de levitación magnética.
+                    </p>
+                    <div class="feature-card">
+                        <h3>Zonas del Planeta:</h3>
+                        <ul style="list-style: none;">
+                            <li>🌟 <strong>Zona Cero:</strong> Centro de gobierno y conciencia colectiva</li>
+                            <li>🌟 <strong>Cinturón de Luz:</strong> Distritos residenciales flotantes</li>
+                            <li>🌟 <strong>Núcleo Energético:</strong> Fuente de poder del planeta</li>
+                            <li>🌟 <strong>Jardines Cuánticos:</strong> Espacios de meditación y recarga</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Flora y Fauna -->
+    <section id="flora-fauna">
+        <div class="section-container">
+            <h2>Flora y Fauna</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <h3 style="color: var(--secondary); margin-bottom: 1rem; font-size: 1.8rem;">🌿 Flora Bio-Luminiscente</h3>
+                    <p>
+                        La vegetación de Mianopolis no realiza fotosíntesis tradicional. En su lugar, 
+                        las plantas absorben <strong>energía cósmica y radiación electromagnética</strong>. 
+                        Sus hojas brillan con luz propia en tonos neón, creando bosques que parecen 
+                        galaxias vivientes.
+                    </p>
+                    <p>
+                        Los <strong>Árboles de Cristal</strong> pueden comunicarse entre sí formando 
+                        una red neuronal vegetal que cubre todo el planeta, compartiendo información 
+                        y nutrientes instantáneamente.
+                    </p>
+
+                    <h3 style="color: var(--secondary); margin: 2rem 0 1rem; font-size: 1.8rem;">🦋 Fauna Evolucionada</h3>
+                    <p>
+                        Los animales han desarrollado <strong>conciencia colectiva</strong>. Destacan 
+                        los <em>Cristalinos Voladores</em>, criaturas translúcidas que pueden atravesar 
+                        materia sólida, y los <em>Guardianes Energéticos</em>, seres de pura luz que 
+                        protegen los ecosistemas del planeta.
+                    </p>
+                </div>
+                <div class="image-container">
+                    <div class="image-placeholder">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">🌺🦋</div>
+                            <div>ECOSISTEMA CUÁNTICO</div>
+                        </div>
+                    </div>
+                    <div class="image-label">BIODIVERSIDAD AVANZADA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Religión -->
+    <section id="religion">
+        <div class="section-container">
+            <h2>Religión y Filosofía</h2>
+            <div class="content-grid">
+                <div class="image-container">
+                    <div class="image-placeholder">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">☯️</div>
+                            <div>CONCIENCIA UNIVERSAL</div>
+                        </div>
+                    </div>
+                    <div class="image-label">LA FUENTE PRIMORDIAL</div>
+                </div>
+                <div class="text-content">
+                    <p>
+                        Los Mianopianos no adoran dioses tradicionales. Su creencia se centra en 
+                        <strong>"La Fuente Primordial"</strong> - la conciencia cósmica que une 
+                        toda la materia y energía del universo. Creen que cada ser es una manifestación 
+                        única de esta conciencia infinita.
+                    </p>
+                    <p>
+                        Su práctica espiritual se basa en la <strong>Meditación Cuántica</strong>, 
+                        donde conectan sus mentes con la red universal para acceder a estados superiores 
+                        de conciencia y comprender los misterios del multiverso.
+                    </p>
+                    <div class="feature-card">
+                        <h3>Principios Filosóficos:</h3>
+                        <ul style="list-style: none;">
+                            <li>🔮 <strong>Unidad Total:</strong> Todo está interconectado</li>
+                            <li>🔮 <strong>Evolución Consciente:</strong> El propósito es expandir la conciencia</li>
+                            <li>🔮 <strong>Armonía Energética:</strong> Equilibrio entre tecnología y espíritu</li>
+                            <li>🔮 <strong>Servicio Universal:</strong> Contribuir al bienestar cósmico</li>
+                        </ul>
+                    </div>
+                    <p style="margin-top: 1.5rem; font-style: italic; color: var(--primary);">
+                        "Somos el universo experimentándose a sí mismo" - Sabiduría Mianopiana
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 3026 - MIANOPOLIS - El Futuro es Ahora</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">
+            Coordinación Intergaláctica de Bienvenida Terrícola
+        </p>
+        <div class="social-links">
+            <a href="#">📡</a>
+            <a href="#">🌌</a>
+            <a href="#">🚀</a>
+            <a href="#">🛸</a>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efecto de partículas al mover el mouse
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.9) {
+                createParticle(e.clientX, e.clientY);
+            }
+        });
+
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            document.body.appendChild(particle);
+
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = Math.random() * 100 + 50;
+            const tx = Math.cos(angle) * velocity;
+            const ty = Math.sin(angle) * velocity;
+
+            particle.animate([
+                { transform: 'translate(0, 0)', opacity: 0.5 },
+                { transform: `translate(${tx}px, ${ty}px)`, opacity: 0 }
+            ], {
+                duration: 1000,
+                easing: 'ease-out'
+            }).onfinish = () => particle.remove();
+        }
+
+        // Animación de entrada al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar secciones
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(50px)';
+            section.style.transition = 'all 0.8s ease-out';
+            observer.observe(section);
+        });
+
+        // Efecto de texto打字机 en el hero
+        const welcomeText = document.querySelector('.welcome-text p');
+        const originalText = welcomeText.textContent;
+        welcomeText.textContent = '';
+        let i = 0;
+
+        function typeWriter() {
+            if (i < originalText.length) {
+                welcomeText.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        // Iniciar efecto打字机 después de cargar
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 1000);
+        });
+
+        // Cambio dinámico de colores en la navegación
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(10, 10, 15, 0.98)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 15, 0.95)';
+            }
+        });
+
+        // Efecto parallax en las imágenes
+        document.addEventListener('mousemove', (e) => {
+            const images = document.querySelectorAll('.image-container');
+            const mouseX = e.clientX / window.innerWidth - 0.5;
+            const mouseY = e.clientY / window.innerHeight - 0.5;
+
+            images.forEach((img, index) => {
+                const speed = (index + 1) * 10;
+                const x = mouseX * speed;
+                const y = mouseY * speed;
+                img.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg)`;
+            });
+        });
+
+        console.log('🚀 Bienvenido a MIANOPOLIS - Sistema cargado correctamente');
+    </script>
+</body>
+</html>
